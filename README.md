@@ -111,20 +111,5 @@ train/valid детерминировано — повторный запуск �
 сохраняются в `artifacts.json` и используются на этапе прогноза.
 
 ---
-
-## English
-
-LightGBM LambdaRank solution for the search-ads ranking competition.
-Labels `{0, 1, 3}` are mapped to lambdarank labels `{0, 1, 2}` with
-`label_gain=[0, 1, 3]`, so NDCG gains match the competition metric exactly
-(open = 1, contact = 3). Training groups are `search_id` sessions; validation
-is the competition NDCG@10 averaged only over sessions with at least one
-positive target, used for early stopping. Features are built automatically
-from all columns: categorical encoding fitted on train (including an
-`item_id` prior), within-session deviation/rank features for numeric columns,
-and session size. Prediction scores all test pairs into `submission.csv`;
-the organizer's `pack_submission.py` then packs the top-10 per session into
-`submission-top10.txt`.
-
 Run: `pip install -r requirements.txt`, put the data into `data/` and the
 organizer's `pack_submission.py` into the repo root, then `bash run_all.sh`.
