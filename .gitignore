@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+data/*
+!data/.gitkeep
+model.txt
+artifacts.json
+categorical_maps.json
+submission.csv
+submission-top10.txt
+eda_report.txt
